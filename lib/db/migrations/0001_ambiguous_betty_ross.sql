@@ -1,0 +1,1 @@
+ALTER TABLE "invitations" ADD COLUMN "expires_at" timestamp DEFAULT NOW() + INTERVAL '7 days' NOT NULL;
