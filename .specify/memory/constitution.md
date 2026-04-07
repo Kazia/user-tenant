@@ -1,8 +1,8 @@
 <!--
 === SYNC IMPACT REPORT ===
-Version change: 0.0.0 → 2.0.0
-Bump rationale: MAJOR — First formal constitution with comprehensive principles
-  derived from governing_principles.md. Complete replacement of placeholder draft.
+Version change: 3.0.0 → 4.0.0
+Bump rationale: MAJOR — Formal migration from Team-as-Tenant to strict User-as-Tenant model.
+  Removed all team-related components, tables, and routines from the codebase.
 
 Modified principles:
   - "Project Identity & Tenancy" → "I. Team-as-Tenant Model" (refined)
@@ -206,9 +206,9 @@ operation via `Promise.all` to avoid blocking the user.
 
 | Entity | Convention | Example |
 |--------|-----------|---------|
-| DB tables | `snake_case` (plural) | `team_members` |
+| DB tables | `snake_case` (plural) | `activity_logs` |
 | DB columns | `snake_case` | `created_at` |
-| Types | `PascalCase` | `TeamDataWithMembers` |
+| Types | `PascalCase` | `UserWithActivity` |
 | Enum values | `SCREAMING_SNAKE_CASE` | `ActivityType.SIGN_UP` |
 | Functions | `camelCase` | `getUser()` |
 | Server Actions | `camelCase` (verb-first) | `updatePassword` |
@@ -292,4 +292,4 @@ refactors) MUST be verified against this constitution before merge.
 The Constitution Check section in `plan-template.md` MUST be completed
 for every feature plan.
 
-**Version**: 3.0.0 | **Ratified**: 2026-04-01 | **Last Amended**: 2026-04-07
+**Version**: 4.0.0 | **Ratified**: 2026-04-01 | **Last Amended**: 2026-04-07
