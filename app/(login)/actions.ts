@@ -20,7 +20,6 @@ import { comparePasswords, hashPassword, setSession } from '@/lib/auth/session';
 import { generateOTP, verifyOTP } from '@/lib/auth/otp';
 import { redirect } from 'next/navigation';
 import { cookies } from 'next/headers';
-import { createCheckoutSession } from '@/lib/payments/stripe';
 import { getUser, getUserWithTeam } from '@/lib/db/queries';
 import { sendInvitationEmail, sendOTPEmail } from '@/lib/email';
 import {
@@ -95,12 +94,8 @@ export const signIn = validatedAction(signInSchema, async (data, formData) => {
   ]);
 
   const redirectTo = formData.get('redirect') as string | null;
-  if (redirectTo === 'checkout') {
-    const priceId = formData.get('priceId') as string;
-    return createCheckoutSession({ team: foundTeam, priceId });
-  }
 
-  redirect('/dashboard');
+  redirect(redirectTo || '/dashboard');
 });
 
 const signUpSchema = z.object({
@@ -216,11 +211,6 @@ export const signUp = validatedAction(signUpSchema, async (data, formData) => {
     setSession(createdUser)
   ]);
 
-  const redirectTo = formData.get('redirect') as string | null;
-  if (redirectTo === 'checkout') {
-    const priceId = formData.get('priceId') as string;
-    return createCheckoutSession({ team: createdTeam, priceId });
-  }
 
   // Generate and send OTP for email verification
   const otpResult = await generateOTP(email, 'email_verification');
