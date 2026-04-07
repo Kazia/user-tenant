@@ -42,17 +42,15 @@ Follow-up TODOs: None
 
 ## Core Principles
 
-### I. Team-as-Tenant Model
+### I. User-as-Tenant Model
 
-Every feature MUST be designed around the **team-as-tenant** model.
-Users belong to teams. Teams own subscriptions, billing data, and
+Every feature MUST be designed around the **user-as-tenant** model.
+Each user is an independent tenant. Users own their own data and
 activity logs. This is the foundational data-ownership rule.
 
-- All billing columns (`stripeCustomerId`, `stripeSubscriptionId`,
-  `stripeProductId`, `planName`, `subscriptionStatus`) MUST reside
-  on the `teams` table, NEVER on `users`.
-- Activity logs MUST be scoped to a `teamId`.
-- User-scoped billing is a blocking defect.
+- There are NO `teams`, `teamMembers`, or `invitations` tables.
+- Activity logs MUST be scoped to a `userId`.
+- Team-scoped data ownership is a blocking defect.
 
 ### II. Technology Stack Lock
 
@@ -91,8 +89,8 @@ boundaries is a blocking defect.
 - A React component MUST NEVER import `db` or `drizzle` directly.
 - `queries.ts` MUST NEVER perform `INSERT`, `UPDATE`, or `DELETE`.
 - Every `actions.ts` file MUST start with `'use server'`.
-- Every action MUST use `validatedAction`, `validatedActionWithUser`,
-  or `withTeam` middleware from `lib/auth/middleware.ts`.
+- Every action MUST use `validatedAction` or `validatedActionWithUser`
+  middleware from `lib/auth/middleware.ts`.
 
 ### IV. Session-Based Authentication
 
@@ -104,13 +102,9 @@ MUST follow these constraints:
 - Cookies: `httpOnly: true`, `secure: true`, `sameSite: 'lax'`.
 - Route protection: `proxy.ts` middleware blocks `/dashboard*` without
   a valid session cookie.
-- Action-level auth: `validatedActionWithUser` / `withTeam` wrappers.
+- Action-level auth: `validatedActionWithUser` wrapper.
 - Session refresh: auto-extend on every GET request in middleware.
 - `AUTH_SECRET` MUST be cryptographically random (≥32 bytes).
-
-**RBAC:** Two roles at the team level — `owner` (full control) and
-`member` (self-service only). Role checks MUST be enforced
-**server-side** in actions, not only client-side.
 
 ### V. Server Actions First
 
@@ -118,8 +112,7 @@ Mutations MUST use Server Actions. API routes (`app/api/`) are
 reserved for two purposes only:
 
 1. **SWR data endpoints** — thin GET handlers that delegate to
-   `queries.ts` (e.g., `/api/user`, `/api/team`).
-2. **External webhook receivers** — e.g., `/api/stripe/webhook`.
+   `queries.ts` (e.g., `/api/user`).
 
 **BANNED:** REST CRUD APIs for application mutations. All writes flow
 through Server Actions imported directly by client components.
@@ -148,14 +141,12 @@ These patterns are **blocking defects** and MUST NEVER appear:
 2. Performing database writes inside `queries.ts`.
 3. Throwing exceptions for validation/business errors in Server Actions
    (MUST return `{ error: string }` instead).
-4. Trusting Stripe webhook payloads without signature verification.
-5. Modifying generated Drizzle migration files (create a new migration).
-6. Using `router.push()` for auth flows (use `redirect()` in actions).
-7. Hardcoding colors in JSX/CSS (use Tailwind tokens).
-8. Mixing icon libraries (Lucide only).
-9. Storing billing data on the `users` table (belongs on `teams`).
-10. Enforcing auth only on the client side (always server-side too).
-11. Importing from `next/*` or React in `lib/` modules (keep
+4. Modifying generated Drizzle migration files (create a new migration).
+5. Using `router.push()` for auth flows (use `redirect()` in actions).
+6. Hardcoding colors in JSX/CSS (use Tailwind tokens).
+7. Mixing icon libraries (Lucide only).
+8. Enforcing auth only on the client side (always server-side too).
+9. Importing from `next/*` or React in `lib/` modules (keep
     framework-agnostic; documented exception: `queries.ts` uses
     `cookies()` for session verification).
 
@@ -168,8 +159,7 @@ Security constraints apply to every feature without exception.
   re-registration collisions. Hard deletion of user records is banned.
 - Auth error messages MUST be generic: `"Invalid email or password."`
   — NEVER reveal whether an email exists in the system.
-- Stripe webhooks MUST verify `stripe-signature` against
-  `STRIPE_WEBHOOK_SECRET`.
+
 - Server Actions have built-in CSRF protection via Next.js.
 
 ### IX. Error Handling Discipline
@@ -222,19 +212,17 @@ operation via `Promise.all` to avoid blocking the user.
 | Enum values | `SCREAMING_SNAKE_CASE` | `ActivityType.SIGN_UP` |
 | Functions | `camelCase` | `getUser()` |
 | Server Actions | `camelCase` (verb-first) | `updatePassword` |
-| Components | `PascalCase` | `ManageSubscription` |
+| Components | `PascalCase` | `ActivityLogList` |
 | CSS variables | `--kebab-case` | `--primary-foreground` |
 | Route groups | `(parentheses)` | `(dashboard)` |
 
 ### Environment Configuration
 
-Seven environment variables are required:
+Five environment variables are required:
 
 | Variable | Purpose |
 |----------|---------|
 | `POSTGRES_URL` | PostgreSQL connection string |
-| `STRIPE_SECRET_KEY` | Stripe API key |
-| `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret |
 | `BASE_URL` | Application base URL |
 | `AUTH_SECRET` | JWT signing key (≥32 bytes, random) |
 | `RESEND_API_KEY` | Resend API key for transactional email |
@@ -304,4 +292,4 @@ refactors) MUST be verified against this constitution before merge.
 The Constitution Check section in `plan-template.md` MUST be completed
 for every feature plan.
 
-**Version**: 2.0.0 | **Ratified**: 2026-04-01 | **Last Amended**: 2026-04-01
+**Version**: 3.0.0 | **Ratified**: 2026-04-01 | **Last Amended**: 2026-04-07

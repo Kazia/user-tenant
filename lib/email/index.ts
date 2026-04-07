@@ -10,7 +10,6 @@
 
 import { resend, fromEmail, baseUrl } from './client';
 import {
-  invitationTemplate,
   welcomeTemplate,
   testTemplate,
   otpTemplate,
@@ -30,24 +29,12 @@ async function send(to: string, content: EmailContent): Promise<void> {
 
 // ─── Public API ─────────────────────────────────────────────────────────────
 
-export async function sendInvitationEmail(
-  to: string,
-  teamName: string,
-  role: string,
-  inviteId: number
-): Promise<void> {
-  const inviteUrl = `${baseUrl}/sign-up?inviteId=${inviteId}`;
-  const content = invitationTemplate(teamName, role, inviteUrl);
-  await send(to, content);
-}
-
 export async function sendWelcomeEmail(
   to: string,
   userName: string,
-  teamName: string
 ): Promise<void> {
   const dashboardUrl = `${baseUrl}/dashboard`;
-  const content = welcomeTemplate(userName, teamName, dashboardUrl);
+  const content = welcomeTemplate(userName, dashboardUrl);
   await send(to, content);
 }
 

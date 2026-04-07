@@ -78,49 +78,21 @@ export type EmailContent = {
 
 // ─── Templates ──────────────────────────────────────────────────────────────
 
-export function invitationTemplate(
-  teamName: string,
-  role: string,
-  inviteUrl: string
-): EmailContent {
-  const content = `
-    <p style="margin: 0 0 16px;">Hello,</p>
-    <p style="margin: 0 0 16px;">
-      You've been invited to join <strong>${teamName}</strong> as a
-      <span style="display: inline-block; padding: 2px 8px; background-color: #fef3c7; color: #92400e; border-radius: 4px; font-size: 13px; font-weight: 600;">${role}</span>.
-    </p>
-    <p style="margin: 0 0 8px; color: ${MUTED_COLOR};">
-      Click the button below to create your account and join the team:
-    </p>
-    ${button(inviteUrl, 'Accept Invitation')}
-    <p style="margin: 0; font-size: 13px; color: ${MUTED_COLOR};">
-      Or copy this link into your browser:<br/>
-      <a href="${inviteUrl}" style="color: ${BRAND_COLOR}; word-break: break-all;">${inviteUrl}</a>
-    </p>
-  `;
-
-  return {
-    subject: `You've been invited to join ${teamName} on Ligue Connect`,
-    html: layout(content),
-  };
-}
-
 export function welcomeTemplate(
   userName: string,
-  teamName: string,
   dashboardUrl: string
 ): EmailContent {
   const content = `
     <p style="margin: 0 0 16px;">Welcome, <strong>${userName}</strong>!</p>
     <p style="margin: 0 0 16px;">
-      You've successfully joined <strong>${teamName}</strong> on Ligue Connect.
+      You've successfully joined Ligue Connect.
       Your account is ready to use.
     </p>
     ${button(dashboardUrl, 'Go to Dashboard')}
   `;
 
   return {
-    subject: `Welcome to ${teamName} — Ligue Connect`,
+    subject: `Welcome to Ligue Connect`,
     html: layout(content),
   };
 }

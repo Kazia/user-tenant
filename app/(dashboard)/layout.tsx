@@ -9,7 +9,6 @@ import {
   Home, 
   LogOut, 
   Menu, 
-  Users, 
   Settings, 
   Activity,
   Shield,
@@ -127,7 +126,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   const isRootPage = pathname === '/';
 
   const navItems = [
-    { href: '/dashboard', icon: Users, label: 'Équipe' },
+    { href: '/dashboard', icon: Home, label: 'Accueil' },
     { href: '/dashboard/general', icon: Settings, label: 'Général' },
     { href: '/dashboard/activity', icon: Activity, label: 'Activité' },
     { href: '/dashboard/security', icon: Shield, label: 'Sécurité' }
