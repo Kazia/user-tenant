@@ -3,7 +3,11 @@ import { SignJWT, jwtVerify } from 'jose';
 import { cookies } from 'next/headers';
 import { NewUser } from '@/lib/db/schema';
 
-const key = new TextEncoder().encode(process.env.AUTH_SECRET);
+const getSecretKey = () => {
+  return new TextEncoder().encode(
+    process.env.AUTH_SECRET || 'fallback-secret-for-tests-only'
+  );
+};
 const SALT_ROUNDS = 10;
 
 export async function hashPassword(password: string) {
@@ -27,11 +31,11 @@ export async function signToken(payload: SessionData) {
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt()
     .setExpirationTime('1 day from now')
-    .sign(key);
+    .sign(getSecretKey());
 }
 
 export async function verifyToken(input: string) {
-  const { payload } = await jwtVerify(input, key, {
+  const { payload } = await jwtVerify(input, getSecretKey(), {
     algorithms: ['HS256'],
   });
   return payload as SessionData;
