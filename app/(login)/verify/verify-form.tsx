@@ -4,7 +4,7 @@ import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { CircleIcon, Loader2, MailIcon } from 'lucide-react';
+import { Disc3, Loader2, MailIcon } from 'lucide-react';
 import { verifyEmailOTP, requestVerificationOTP } from '../actions';
 import { ActionState } from '@/lib/auth/middleware';
 
@@ -23,15 +23,15 @@ export function VerifyForm({ email }: { email: string }) {
     <div className="min-h-[100dvh] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 bg-gray-50">
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
-          <CircleIcon className="h-12 w-12 text-orange-500" />
+          <Disc3 className="h-12 w-12 text-primary" />
         </div>
         <h2 className="mt-6 text-center text-3xl font-extrabold text-gray-900">
-          Verify your email
+          Vérifiez votre e-mail
         </h2>
         <div className="mt-3 flex items-center justify-center gap-2 text-sm text-gray-500">
           <MailIcon className="h-4 w-4" />
           <span>
-            We sent a 6-digit code to{' '}
+            Nous avons envoyé un code à 6 chiffres à{' '}
             <strong className="text-gray-700">{email}</strong>
           </span>
         </div>
@@ -45,7 +45,7 @@ export function VerifyForm({ email }: { email: string }) {
               htmlFor="code"
               className="block text-sm font-medium text-gray-700"
             >
-              Verification Code
+              Code de vérification
             </Label>
             <div className="mt-1">
               <Input
@@ -77,10 +77,10 @@ export function VerifyForm({ email }: { email: string }) {
               {verifyPending ? (
                 <>
                   <Loader2 className="animate-spin mr-2 h-4 w-4" />
-                  Verifying...
+                  Vérification...
                 </>
               ) : (
-                'Verify Email'
+                "Vérifier l'e-mail"
               )}
             </Button>
           </div>
@@ -93,7 +93,7 @@ export function VerifyForm({ email }: { email: string }) {
             </div>
             <div className="relative flex justify-center text-sm">
               <span className="px-2 bg-gray-50 text-gray-500">
-                Didn&apos;t receive the code?
+                Vous n'avez pas reçu le code ?
               </span>
             </div>
           </div>
@@ -110,10 +110,10 @@ export function VerifyForm({ email }: { email: string }) {
                 {resendPending ? (
                   <>
                     <Loader2 className="animate-spin mr-2 h-4 w-4" />
-                    Sending...
+                    Envoi...
                   </>
                 ) : (
-                  'Resend Code'
+                  'Renvoyer le code'
                 )}
               </Button>
             </form>

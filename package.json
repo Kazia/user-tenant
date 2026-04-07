@@ -1,5 +1,5 @@
 {
-  "name": "team-tenant-web-app",
+  "name": "ligue-connect",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",

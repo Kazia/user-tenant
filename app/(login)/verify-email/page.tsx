@@ -4,7 +4,7 @@ import { useActionState, useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { CircleIcon, Loader2, Mail, RefreshCw, ShieldCheck } from 'lucide-react';
+import { Disc3, Loader2, Mail, RefreshCw, ShieldCheck } from 'lucide-react';
 import { verifyEmailOTP, requestVerificationOTP } from '../actions';
 import { ActionState } from '@/lib/auth/middleware';
 
@@ -68,7 +68,7 @@ function VerifyEmailForm({ email }: { email: string }) {
       <div className="sm:mx-auto sm:w-full sm:max-w-md">
         <div className="flex justify-center">
           <div className="relative">
-            <CircleIcon className="h-12 w-12 text-orange-500" />
+            <Disc3 className="h-12 w-12 text-primary" />
             <ShieldCheck className="h-5 w-5 text-orange-600 absolute -bottom-0.5 -right-0.5" />
           </div>
         </div>
